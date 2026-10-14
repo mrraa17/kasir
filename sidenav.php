@@ -28,14 +28,14 @@ $current_page = basename($_SERVER['PHP_SELF']);
             Menu
         </a>
         
-        <a href="input_pesanan.php"
-            class="block px-4 py-3 rounded transition <?php echo ($current_page == 'input_pesanan.php') ? 'bg-[#8b5a2b] font-bold' : 'hover:bg-[#6c4420]'; ?>">
-            Input Pesanan
+        <a href="transaksi.php"
+            class="block px-4 py-3 rounded transition <?php echo ($current_page == 'transaksi.php') ? 'bg-[#8b5a2b] font-bold' : 'hover:bg-[#6c4420]'; ?>">
+            Transaksi
         </a>
 
-        <a href="pembayaran.php"
-            class="block px-4 py-3 rounded transition <?php echo ($current_page == 'pembayaran.php') ? 'bg-[#8b5a2b] font-bold' : 'hover:bg-[#6c4420]'; ?>">
-            Pembayaran
+        <a href="riwayat.php"
+            class="block px-4 py-3 rounded transition <?php echo ($current_page == 'riwayat.php') ? 'bg-[#8b5a2b] font-bold' : 'hover:bg-[#6c4420]'; ?>">
+            Riwayat
         </a>
 
     </nav>
