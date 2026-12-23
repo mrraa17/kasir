@@ -110,13 +110,7 @@ Setelah Apache, MySQL, dan Tailwind CSS berjalan, buka browser kemudian akses:
 **Halaman Login:**
 
 ```text
-http://localhost/kasir/login.php
-```
-
-**Halaman Aplikasi:**
-
-```text
-http://localhost/kasir/
+http://localhost/KASIR_BKRY/login.php
 ```
 
 Aplikasi Mira Bakery siap digunakan.
