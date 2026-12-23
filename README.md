@@ -1,41 +1,17 @@
-# Mira Bakery — Sistem Kasir
+# Panduan Instalasi dan Menjalankan Mira Bakery
 
-Aplikasi kasir berbasis web untuk membantu operasional Mira Bakery, mulai dari pengelolaan menu, pencatatan pesanan, pembayaran, hingga pemantauan transaksi.
+## 1. Persiapan
 
-Aplikasi ini dibuat menggunakan **PHP Native**, **MySQL/MariaDB**, dan **Tailwind CSS v4**.
+Pastikan beberapa kebutuhan berikut sudah terinstal:
 
-## Fitur
+- [XAMPP](https://www.apachefriends.org/) — Web server dan database.
+- [Node.js](https://nodejs.org/) — Menjalankan npm.
+- [Git](https://git-scm.com/) — Mengunduh repository.
+- Browser — Google Chrome, Mozilla Firefox, atau lainnya.
 
-- Login, registrasi akun, dan logout.
-- Dashboard berisi ringkasan omzet hari ini, jumlah transaksi, pesanan yang belum lunas, dan jumlah menu.
-- Pengelolaan menu: tambah, lihat, ubah, dan hapus data menu.
-- Pencatatan pesanan beserta detail item dan jumlah pesanan.
-- Pencatatan pembayaran, status pembayaran, uang yang dibayarkan, dan kembalian.
-- Halaman riwayat transaksi/pembayaran.
+## 2. Clone Repository
 
-## Teknologi yang Digunakan
-
-- PHP dengan ekstensi `mysqli`.
-- MySQL atau MariaDB.
-- Apache Web Server.
-- XAMPP sebagai lingkungan server lokal.
-- Node.js dan npm.
-- Tailwind CSS v4.
-
-## Persiapan
-
-Pastikan perangkat sudah memiliki:
-
-1. **XAMPP** untuk menjalankan Apache dan MySQL.
-2. **Node.js versi LTS** beserta npm.
-3. **Git** untuk mengunduh repository.
-4. Browser seperti Google Chrome, Mozilla Firefox, atau Microsoft Edge.
-
-## Langkah Instalasi dan Menjalankan Aplikasi
-
-### 1. Clone Repository
-
-Buka Terminal atau PowerShell, kemudian masuk ke direktori `htdocs` milik XAMPP:
+Buka terminal atau PowerShell, kemudian masuk ke direktori `htdocs` XAMPP:
 
 ```powershell
 cd C:\xampp\htdocs
@@ -47,57 +23,39 @@ Clone repository:
 git clone https://github.com/mrraa17/kasir.git
 ```
 
-Masuk ke direktori proyek:
+Masuk ke folder proyek:
 
 ```bash
 cd kasir
 ```
 
-Jika menggunakan file ZIP, ekstrak proyek ke direktori:
-
-```text
-C:\xampp\htdocs\kasir
-```
-
-### 2. Jalankan XAMPP
+## 3. Menjalankan XAMPP
 
 1. Buka XAMPP Control Panel.
-2. Klik **Start** pada modul Apache.
-3. Klik **Start** pada modul MySQL.
-4. Pastikan kedua modul berhasil dijalankan.
+2. Klik **Start** pada Apache.
+3. Klik **Start** pada MySQL.
+4. Pastikan keduanya berjalan dengan normal.
 
-### 3. Membuat Database
+## 4. Membuat dan Mengimpor Database
 
-1. Buka browser.
-2. Akses phpMyAdmin melalui alamat:
+1. Buka browser dan akses:
 
    http://localhost/phpmyadmin
 
-3. Pilih menu **Databases**.
-4. Buat database baru dengan nama:
+2. Pilih menu **Databases**.
+3. Buat database baru dengan nama:
 
 ```text
 kasir_bkry
 ```
 
-5. Pilih database `kasir_bkry`.
-6. Buka tab **Import**.
-7. Pilih file `kasir_bkry.sql` yang terdapat di folder utama proyek.
-8. Klik **Import** atau **Go**.
-9. Tunggu hingga proses import selesai.
+4. Pilih database `kasir_bkry`.
+5. Buka tab **Import**.
+6. Klik **Choose File**, kemudian pilih file `kasir_bkry.sql` dari folder proyek.
+7. Klik **Import** atau **Go**.
+8. Pastikan proses import berhasil.
 
-File SQL tersebut berisi struktur tabel dan data awal aplikasi.
-
-Tabel utama database:
-
-| Nama Tabel | Fungsi |
-|---|---|
-| `users` | Menyimpan data pengguna. |
-| `menu` | Menyimpan data menu atau produk. |
-| `pembelian` | Menyimpan data transaksi dan pesanan. |
-| `detail_pembelian` | Menyimpan rincian item setiap transaksi. |
-
-### 4. Konfigurasi Database
+## 5. Konfigurasi Koneksi Database
 
 Buka file:
 
@@ -105,9 +63,7 @@ Buka file:
 conn/koneksi.php
 ```
 
-Pastikan konfigurasi database sesuai dengan pengaturan MySQL lokal.
-
-Konfigurasi bawaan:
+Pastikan konfigurasi database sesuai dengan pengaturan MySQL lokal:
 
 ```php
 <?php
@@ -123,152 +79,47 @@ if ($conn->connect_error) {
 }
 ```
 
-Jika menggunakan username atau password database yang berbeda, sesuaikan konfigurasi tersebut.
+Sesuaikan `user` dan `pass` apabila konfigurasi MySQL yang digunakan berbeda.
 
-### 5. Instalasi Dependency
+## 6. Instalasi Dependency Tailwind CSS
 
-Pastikan terminal berada di dalam direktori utama proyek yang memiliki file `package.json`.
+Pastikan terminal berada di direktori utama proyek (`kasir`), kemudian jalankan:
 
-Jalankan perintah:
-
-```bash
-npm install
+```powershell
+npm install -D tailwindcss @tailwindcss/cli
 ```
 
-Perintah ini akan menginstal seluruh dependency yang dibutuhkan, termasuk Tailwind CSS dan Tailwind CSS CLI.
+Perintah tersebut akan menginstal Tailwind CSS v4 beserta CLI yang digunakan untuk proses kompilasi CSS.
 
-### 6. Menjalankan Tailwind CSS
+## 7. Menjalankan Tailwind CSS
 
-Untuk menjalankan Tailwind CSS dalam mode development, gunakan:
+Jalankan perintah berikut untuk mengaktifkan mode development:
 
 ```bash
 npm run dev
 ```
 
-Tailwind CSS akan membaca file `src/input.css`, menghasilkan file `src/output.css`, dan memantau perubahan file selama proses pengembangan.
+Tailwind CSS akan memproses file `src/input.css` dan menghasilkan `src/output.css`.
 
-**Biarkan terminal tetap berjalan** selama proses development berlangsung.
+**Catatan:** Biarkan terminal tetap berjalan agar Tailwind CSS dapat memantau perubahan selama proses pengembangan.
 
-Untuk melakukan kompilasi CSS satu kali tanpa mode pemantauan, gunakan:
+## 8. Menjalankan Aplikasi
 
-```bash
-npm run build
-```
-
-### 7. Menjalankan Aplikasi
-
-Setelah Apache, MySQL, dan Tailwind CSS berjalan, buka browser dan akses:
+Setelah Apache, MySQL, dan Tailwind CSS berjalan, buka browser kemudian akses:
 
 **Halaman Login:**
 
+```text
 http://localhost/kasir/login.php
-
-**Halaman Utama:**
-
-http://localhost/kasir/
-
-Aplikasi siap digunakan setelah database berhasil dikonfigurasi.
-
-## Struktur Direktori
-
-```text
-kasir/
-├── conn/
-│   └── koneksi.php
-│
-├── src/
-│   ├── input.css
-│   └── output.css
-│
-├── uploads_img/
-│
-├── index.php
-├── login.php
-├── register.php
-├── logout.php
-├── sidenav.php
-├── menu.php
-├── input_pesanan.php
-├── transaksi.php
-├── pembayaran.php
-├── riwayat.php
-│
-├── kasir_bkry.sql
-├── package.json
-├── package-lock.json
-└── README.md
 ```
 
-## Perintah yang Sering Digunakan
-
-| Perintah | Fungsi |
-|---|---|
-| `git clone` | Mengunduh repository. |
-| `git pull` | Mengambil perubahan terbaru dari GitHub. |
-| `npm install` | Menginstal dependency proyek. |
-| `npm run dev` | Menjalankan Tailwind CSS dalam mode watch. |
-| `npm run build` | Mengompilasi CSS satu kali. |
-
-## Troubleshooting
-
-### 1. Database Connection Error
-
-Solusi:
-
-- Pastikan MySQL pada XAMPP sudah berjalan.
-- Pastikan database `kasir_bkry` sudah dibuat.
-- Pastikan file SQL berhasil diimpor.
-- Periksa konfigurasi pada `conn/koneksi.php`.
-
-### 2. Tailwind CSS Tidak Menemukan Package
-
-Jika muncul error:
-
-```text
-Error: Can't resolve 'tailwindcss'
-```
-
-Jalankan kembali:
-
-```bash
-npm install
-npm run dev
-```
-
-Pastikan terminal berada di direktori utama proyek.
-
-### 3. Tampilan Tidak Memiliki Styling
-
-Solusi:
-
-- Pastikan `npm run dev` sedang berjalan.
-- Pastikan file `src/output.css` berhasil dibuat.
-- Jalankan ulang kompilasi menggunakan `npm run build`.
-- Refresh halaman browser.
-
-### 4. Halaman Tidak Ditemukan (404)
-
-Pastikan folder proyek berada di dalam direktori `htdocs`.
-
-Contoh:
-
-```text
-C:\xampp\htdocs\kasir
-```
-
-Kemudian akses:
+**Halaman Aplikasi:**
 
 ```text
 http://localhost/kasir/
 ```
 
-## Catatan Keamanan
-
-Repository ini ditujukan untuk pembelajaran dan pengembangan lokal.
-
-Sebelum digunakan pada lingkungan produksi, lakukan pemeriksaan keamanan terlebih dahulu.
-
-Implementasi login dan registrasi saat ini menggunakan MD5 untuk pemrosesan password. Metode ini tidak direkomendasikan untuk penyimpanan password aplikasi nyata. Gunakan `password_hash()` dan `password_verify()`, serta tinjau kembali validasi input, query database, dan pengelolaan file upload.
+Aplikasi Mira Bakery siap digunakan.
 
 ---
 
