@@ -95,12 +95,6 @@ Sesuaikan username dan password apabila konfigurasi MySQL yang digunakan berbeda
 
 ## 6. Instalasi Dependency Tailwind CSS
 
-Buka terminal baru dan pastikan posisi terminal berada di direktori utama proyek:
-
-```powershell
-cd E:\kasir
-```
-
 Jalankan perintah berikut:
 
 ```powershell
@@ -138,15 +132,13 @@ Buka **terminal kedua** di VS Code atau PowerShell.
 
 Masuk ke direktori proyek:
 
-```powershell
-cd E:\kasir
-```
-
 Jalankan PHP Development Server menggunakan PHP bawaan XAMPP:
 
 ```powershell
 & "C:\xampp\php\php.exe" -S 127.0.0.1:8000 -t "E:\kasir"
 ```
+
+*"E:\kasir"* sesuaikan dengan direktori project
 
 Jika berhasil, terminal akan menampilkan informasi bahwa PHP Development Server telah berjalan.
 
@@ -181,14 +173,12 @@ Setiap kali ingin menjalankan kembali proyek, ikuti urutan berikut:
 **2. Terminal pertama — Jalankan Tailwind CSS:**
 
 ```powershell
-cd E:\kasir
 npm run dev
 ```
 
 **3. Terminal kedua — Jalankan PHP Development Server:**
 
 ```powershell
-cd E:\kasir
 & "C:\xampp\php\php.exe" -S 127.0.0.1:8000 -t "E:\kasir"
 ```
 
