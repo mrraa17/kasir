@@ -26,8 +26,10 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $upload_dir = __DIR__ . '/uploads_img/';
 
 // Siapkan pesan kesalahan dan nilai formulir yang dapat dipulihkan setelah validasi gagal.
-$error_msg = '';$nama_pembeli_form = '';
-$meja_form = '0';$items_form = [];
+$error_msg = '';
+$nama_pembeli_form = '';
+$meja_form = '0';
+$items_form = [];
 // Karena toko roti, status pembayaran otomatis Lunas.
 $status_bayar_form = 'Lunas';
 // Atur nominal awal ke nol agar transaksi tanpa pembayaran tidak mengandung nilai kosong.
@@ -144,7 +146,7 @@ if (isset($_POST['simpan_pesanan'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Input Pesanan - Mira Bakery</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="src/output.css">
 </head>
 
 <body class="min-h-screen bg-[#f8f6f3] font-sans text-gray-800">
@@ -169,12 +171,6 @@ if (isset($_POST['simpan_pesanan'])) {
                 <h1 class="text-3xl font-bold font-serif text-[#4a3321]">mira bakery</h1>
                 <p class="mt-1 text-xs italic text-[#a07855]">Balanced sweetness, undeniable softness</p>
             </div>
-
-            <header class="mb-8">
-                <p class="text-sm font-medium text-[#9a7658]">Mira Bakery · Pesanan</p>
-                <h2 class="mt-1 text-3xl font-bold text-[#4a3321]">Input pesanan</h2>
-                <p class="mt-1 text-sm text-gray-500">Isi data pelanggan dan pilih menu yang dipesan.</p>
-            </header>
 
             <?php if (($_GET['msg'] ?? '') === 'sukses_pesan'): ?>
                 <div class="mb-6 rounded-md border-l-4 border-green-500 bg-green-100 p-4 text-sm font-medium text-green-700 shadow-sm" role="status">
@@ -234,7 +230,11 @@ if (isset($_POST['simpan_pesanan'])) {
                     </section>
 
                     <section class="rounded-xl border border-amber-100 border-t-4 border-t-[#8b5a2b] bg-white p-6 shadow-sm lg:col-span-2">
-                        <h2 class="mb-5 text-xl font-bold text-[#4a3321]">Pilih menu pesanan (Klik kartu untuk menambah)</h2>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-3">
+                            <h2 class="text-xl font-bold text-[#4a3321]">Pilih menu pesanan (Klik kartu untuk menambah)</h2>
+                            <!-- Kotak Input Live Search Menu -->
+                            <input type="text" id="cari-menu-input" placeholder="Cari menu (misal: p)..." class="border border-gray-300 px-3 py-1.5 rounded-lg text-sm bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8b5a2b] w-full sm:w-64">
+                        </div>
 
                         <div class="grid max-h-[550px] grid-cols-1 gap-4 overflow-y-auto pr-1 sm:grid-cols-2">
                             <?php
@@ -243,8 +243,7 @@ if (isset($_POST['simpan_pesanan'])) {
                                 while ($m = mysqli_fetch_assoc($get_menu)):
                                     $qty_id = 'qty_' . (int)$m['id'];
                             ?>
-                                <!-- Tambahkan cursor-pointer agar kartu bisa diklik -->
-                                <article class="menu-card flex items-center gap-3 rounded-xl border border-amber-100 bg-[#fcf8f3] p-3 transition hover:border-[#c9a47e] cursor-pointer" data-target-id="<?php echo $qty_id; ?>">
+                                <article class="menu-card flex items-center gap-3 rounded-xl border border-amber-100 bg-[#fcf8f3] p-3 transition hover:border-[#c9a47e] cursor-pointer" data-target-id="<?php echo $qty_id; ?>" data-nama="<?php echo strtolower(htmlspecialchars($m['nama_menu'])); ?>">
                                     <?php if (!empty($m['gambar']) && file_exists($upload_dir .$m['gambar'])): ?>
                                         <img src="uploads_img/<?php echo htmlspecialchars($m['gambar']); ?>" alt="<?php echo htmlspecialchars($m['nama_menu']); ?>" class="h-16 w-16 rounded-lg border border-amber-100 object-cover">
                                     <?php else: ?>
@@ -326,7 +325,6 @@ if (isset($_POST['simpan_pesanan'])) {
         // Fitur klik pada kartu menu agar kuantitas otomatis bertambah 1
         document.querySelectorAll('.menu-card').forEach((card) => {
             card.addEventListener('click', function(e) {
-                // Jangan picu jika yang diklik adalah kotak input langsung
                 if (e.target.tagName === 'INPUT') return;
                 const targetId = this.getAttribute('data-target-id');
                 const inputQty = document.getElementById(targetId);
@@ -337,6 +335,22 @@ if (isset($_POST['simpan_pesanan'])) {
                 }
             });
         });
+
+        // Fitur Live Search Menu (Otomatis muncul sesuai huruf yang diketik tanpa enter)
+        const searchInput = document.getElementById('cari-menu-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const keyword = this.value.toLowerCase().trim();
+                document.querySelectorAll('.menu-card').forEach((card) => {
+                    const namaMenu = card.getAttribute('data-nama');
+                    if (namaMenu.includes(keyword)) {
+                        card.style.display = 'flex'; // Tampilkan kartu jika cocok
+                    } else {
+                        card.style.display = 'none'; // Sembunyikan kartu jika tidak cocok
+                    }
+                });
+            });
+        }
 
         inputJumlahMenu.forEach((input) => input.addEventListener('input', hitungKeranjang));
         inputUangBayar.addEventListener('input', hitungPembayaran);

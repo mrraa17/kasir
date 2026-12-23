@@ -50,8 +50,8 @@ $username = htmlspecialchars($_SESSION['username'] ?? 'Kasir');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Judul yang tampil pada tab browser. -->
     <title>Dashboard - Kasirku</title>
-    <!-- Muat Tailwind CSS dari CDN untuk mengatur gaya halaman. -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Muat CSS Tailwind hasil build CLI. -->
+    <link rel="stylesheet" href="src/output.css">
 </head>
 
 <!-- Atur warna, jenis huruf, dan tinggi minimum halaman. -->
@@ -88,20 +88,20 @@ $username = htmlspecialchars($_SESSION['username'] ?? 'Kasir');
             </header>
 
             <!-- Tampilkan empat kartu ringkasan dalam grid yang menyesuaikan ukuran layar. -->
-            <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Ringkasan toko">
+            <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan toko">
                 <!-- Kartu omzet berisi total tagihan lunas hari ini. -->
                 <article class="rounded-xl border border-amber-100 bg-white p-5 shadow-sm">
-                    <p class="text-sm font-medium text-gray-500">Total Penjualan</p>
+                    <p class="text-sm font-medium text-gray-500">Omzet hari ini</p>
                     <!-- Format angka sebagai rupiah dengan pemisah ribuan gaya Indonesia. -->
                     <p class="mt-3 text-2xl font-bold text-[#4a3321]">Rp <?= number_format((int) $summary['omzet_hari_ini'], 0, ',', '.'); ?></p>
-                    <p class="mt-2 text-xs text-gray-400">Total transaksi hari ini</p>
+                    <p class="mt-2 text-xs text-gray-400">Dari transaksi yang sudah lunas</p>
                 </article>
                 <!-- Kartu jumlah pesanan yang masuk pada hari ini. -->
                 <article class="rounded-xl border border-amber-100 bg-white p-5 shadow-sm">
                     <p class="text-sm font-medium text-gray-500">Transaksi hari ini</p>
                     <p class="mt-3 text-2xl font-bold text-[#4a3321]"><?= number_format((int) $summary['transaksi_hari_ini'], 0, ',', '.'); ?></p>
                     <p class="mt-2 text-xs text-gray-400">Pesanan tercatat hari ini</p>
-                </article>
+                </article>~
                 <!-- Kartu jumlah produk yang terdaftar di dalam katalog menu. -->
                 <article class="rounded-xl border border-amber-100 bg-white p-5 shadow-sm">
                     <p class="text-sm font-medium text-gray-500">Menu tersedia</p>
@@ -111,9 +111,9 @@ $username = htmlspecialchars($_SESSION['username'] ?? 'Kasir');
             </section>
 
             <!-- Susun tabel transaksi dan tautan akses cepat secara berdampingan pada layar lebar. -->
-            <section class="mt-8 grid grid-cols-1 gap-1 xl:grid-cols-3">
+            <section class="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
                 <!-- Panel tabel memakai dua dari tiga kolom pada layar ekstra lebar. -->
-                <div class="overflow-hidden rounded-xl border border-amber-100 bg-white shadow-sm xl:col-span-16">
+                <div class="overflow-hidden rounded-xl border border-amber-100 bg-white shadow-sm xl:col-span-2">
                     <!-- Judul tabel dan nama pengguna yang sedang masuk. -->
                     <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6">
                         <div>
@@ -158,7 +158,7 @@ $username = htmlspecialchars($_SESSION['username'] ?? 'Kasir');
                                 <!-- Tampilkan pesan pengganti jika tabel transaksi masih kosong. -->
                                 <?php else: ?>
                                     <tr>
-                                        <td colspan="4" class="px-6 py-12 text-center text-gray-400">Belum ada transaksi.</td>
+                                        <td colspan="3" class="px-6 py-12 text-center text-gray-400">Belum ada transaksi.</td>
                                     </tr>
                                 <?php endif; ?>
                             </tbody>

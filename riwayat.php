@@ -52,8 +52,8 @@ $transaksi = $conn->query("
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Tetapkan judul yang muncul pada tab browser. -->
     <title>Riwayat Pembayaran - Kasirku</title>
-    <!-- Muat Tailwind CSS dari CDN untuk kelas-kelas tampilan halaman. -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Muat CSS Tailwind yang sudah dibuat dengan CLI. -->
+    <link rel="stylesheet" href="src/output.css">
 <!-- Tutup bagian kepala dokumen. -->
 </head>
 <!-- Atur warna latar, tinggi halaman, jenis huruf, dan warna teks dasar. -->
@@ -151,7 +151,6 @@ $transaksi = $conn->query("
                                 <!-- Kolom uang kembalian. -->
                                 <th class="px-5 py-3 font-semibold">Kembalian</th>
                                 <!-- Kolom status pembayaran. -->
-                                <th class="px-5 py-3 font-semibold">Status</th>
                             <!-- Tutup baris judul tabel. -->
                             </tr>
                         <!-- Tutup bagian kepala tabel. -->
@@ -189,17 +188,6 @@ $transaksi = $conn->query("
                                         <!-- Tutup kolom uang kembalian. -->
                                         </td>
                                         <!-- Mulai kolom status pembayaran. -->
-                                        <td class="whitespace-nowrap px-5 py-4">
-                                            <!-- Tampilkan label hijau saat status transaksi lunas. -->
-                                            <?php if ($baris['status_bayar'] === 'Lunas'): ?>
-                                                <span class="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700">Lunas</span>
-                                            <!-- Jika bukan lunas, tampilkan label kuning belum lunas. -->
-                                            <?php else: ?>
-                                                <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">Belum lunas</span>
-                                            <!-- Akhiri percabangan status pembayaran. -->
-                                            <?php endif; ?>
-                                        <!-- Tutup kolom status pembayaran. -->
-                                        </td>
                                     <!-- Tutup baris transaksi saat ini. -->
                                     </tr>
                                 <!-- Ulangi sampai semua transaksi selesai ditampilkan. -->

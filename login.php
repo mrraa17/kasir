@@ -32,7 +32,7 @@ if (isset($_POST['login'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login-CoffeeShop-MIAOU</title>
+    <title>Login-mira_bkry</title>
     <link href="src/output.css" rel="stylesheet">
     <style>
         .bg-fira-brown {

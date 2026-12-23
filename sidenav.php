@@ -39,12 +39,4 @@ $current_page = basename($_SERVER['PHP_SELF']);
         </a>
 
     </nav>
-
-     <div class="p-4 border-t border-[#6c4420]">
-        <a href="setting.php"
-           class="block w-full text-center px-4 py-3 bg-[#8b5a2b] hover:bg-[#6c4420] text-white rounded font-bold transition shadow">
-            Setting
-        </a>
-    </div>
-
 </aside>
